@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "180264762812",
+    "firebase_url": "https://atelier7-crud-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "atelier7-crud",
+    "storage_bucket": "atelier7-crud.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:180264762812:android:a0aa183b1f5d5f98e2bfb9",
+        "android_client_info": {
+          "package_name": "com.example.atelier7_crud"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaM2Sa68jQ4aZQHCPATwZZh8SJ8e9TioA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
