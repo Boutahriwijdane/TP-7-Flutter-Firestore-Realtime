@@ -2,7 +2,6 @@
 
 L’application propose deux onglets pour ajouter, consulter, modifier et supprimer des fiches. Chaque onglet écoute sa propre base. Une modification saisie dans la console Firebase apparaît dans la liste correspondante sans recharger Chrome.
 
-[Compte rendu et réponses aux cinq questions (PDF)](Rapport_TP7.pdf)
 
 | Cloud Firestore | Realtime Database |
 |---|---|
@@ -133,3 +132,46 @@ Le changement de nom de Sara a été effectué séparément dans chaque console.
 ![Sara El Alaoui dans Realtime Database](screenshots/16-synchro-realtime.webp)
 
 </details>
+
+## Questions de réflexion
+
+### 1. Quelle différence observe-t-on entre la représentation des données dans les deux consoles ?
+
+Cloud Firestore organise les données sous forme de collections contenant des documents. Chaque document possède un identifiant unique et des champs typés.
+
+Realtime Database organise les données sous forme d’un arbre JSON composé de nœuds et de sous-nœuds.
+
+Dans notre application, un utilisateur est représenté par un document dans la collection `users` de Firestore, tandis que dans Realtime Database, il est représenté par un nœud accessible à travers un chemin comme `/users/demo1`.
+
+### 2. Pourquoi utiliser update() pour modifier un utilisateur plutôt que set() ?
+
+La méthode `update()` permet de modifier uniquement les champs spécifiés tout en conservant les autres informations existantes.
+
+La méthode `set()`, utilisée sans option de fusion, remplace les données présentes à l’emplacement ciblé.
+
+Lors de nos tests, la modification du nom « Adam Benali » en « Adam El Benali » a conservé la valeur initiale du champ `createdAt`. Cela permet d’éviter la perte involontaire de données.
+
+### 3. Pourquoi valider les données dans les règles de sécurité alors que le formulaire Flutter contient déjà une validation ?
+
+La validation côté Flutter améliore l’expérience utilisateur et permet de détecter les erreurs de saisie.
+
+Cependant, un utilisateur peut envoyer directement des données à Firebase sans passer par le formulaire de l’application.
+
+Les règles de sécurité permettent donc de contrôler les autorisations et la validité des données côté serveur, indépendamment de l’interface utilisée.
+
+Cette double validation contribue à garantir la sécurité et la cohérence des données.
+
+### 4. Quelle base de données choisir pour une application de chat ou un catalogue de produits ?
+
+- **Application de chat :** Realtime Database est particulièrement adaptée à la gestion de la présence en ligne grâce aux mécanismes `.info/connected` et `onDisconnect()`.
+- **Catalogue de produits :** Cloud Firestore est plus adapté grâce à ses fonctionnalités de filtrage, de tri, d’indexation et de requêtes combinées.
+
+Le choix dépend de la structure des données et des besoins fonctionnels de l’application.
+
+### 5. Que se passe-t-il lorsque les règles du mode test expirent ?
+
+Lorsque la date d’expiration définie dans les règles du mode test est dépassée, les opérations de lecture et d’écriture qui dépendent de cette autorisation sont refusées.
+
+L’application peut alors afficher une erreur `permission-denied`. Les données restent néanmoins enregistrées dans la base.
+
+Dans notre projet, nous avons remplacé les règles temporaires par des règles reposant sur l’authentification anonyme et la validation des données.
